@@ -1,0 +1,39 @@
+{
+  "selected_model": "random_forest",
+  "cv_results": {
+    "decision_tree": {
+      "cv_macro_f1_mean": 0.615227935741095,
+      "best_params": {
+        "criterion": "entropy",
+        "max_depth": 24,
+        "min_samples_split": 2,
+        "min_samples_leaf": 11,
+        "max_features": "sqrt"
+      }
+    },
+    "random_forest": {
+      "cv_macro_f1_mean": 0.6664957351423851,
+      "best_params": {
+        "n_estimators": 400,
+        "max_depth": 19,
+        "min_samples_split": 38,
+        "min_samples_leaf": 1,
+        "max_features": "log2"
+      }
+    }
+  },
+  "n_trials": 30,
+  "n_splits": 4,
+  "test_sessions": [
+    "20_cs2_cg_2",
+    "26_oc_4",
+    "31_idle_3",
+    "9_natureza_VOD_4k_4"
+  ],
+  "test_class_distribution": {
+    "VOD": 344,
+    "OC": 320,
+    "CG": 154,
+    "IDLE": 60
+  }
+}

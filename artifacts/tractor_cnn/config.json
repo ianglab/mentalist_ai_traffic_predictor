@@ -1,0 +1,32 @@
+{
+  "architecture": "tractor_cnn",
+  "display_name": "TRACTOR CNN",
+  "output_kind": "log_softmax",
+  "window_seconds": 8,
+  "num_feats": 7,
+  "metric_order": [
+    "DRB.RlcSduDelayDl",
+    "DRB.UEThpDl",
+    "DRB.UEThpUl",
+    "DRB.RlcSduTransmittedVolumeDL",
+    "DRB.RlcSduTransmittedVolumeUL",
+    "DRB.AirIfDelayUl",
+    "DRB.RlcDelayUl"
+  ],
+  "classes": [
+    "VOD",
+    "OC",
+    "CG",
+    "IDLE"
+  ],
+  "best_val_accuracy": 0.987012987012987,
+  "best_val_loss": 0.08801014814525843,
+  "test_accuracy": 0.9920273348519362,
+  "test_accuracy_per_class": {
+    "VOD": 0.9883720930232558,
+    "OC": 1.0,
+    "CG": 0.9805194805194806,
+    "IDLE": 1.0
+  },
+  "epochs_trained": 30
+}

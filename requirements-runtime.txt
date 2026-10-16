@@ -1,0 +1,31 @@
+# Runtime-only dependencies for xApps/python/mentalist/mentalist_xapp.py
+# (real-time inference), as opposed to requirements.txt (offline training
+# pipeline: pandas/numpy/scikit-learn/pyyaml/matplotlib/joblib/optuna).
+#
+# The shared xApp image (ric/images/ric-plt-xapp-frame-py/Dockerfile,
+# python:3.8-slim) already provides `redis`; it does NOT provide any of
+# the packages below, and this file is deliberately NOT baked into that
+# Dockerfile (used by every other xApp). Install ad hoc into the running
+# container before starting mentalist_xapp.py:
+#
+#   docker compose exec python_xapp_runner \
+#       pip install -r mentalist/requirements-runtime.txt \
+#       --extra-index-url https://download.pytorch.org/whl/cpu
+#
+# (the extra index gets the CPU-only torch wheel instead of the much larger
+# default CUDA build -- this container has no GPU to use one anyway)
+#
+# Pinned to the exact versions xApps/python/mentalist/artifacts/model.joblib
+# was (re)trained with, inside this same python_xapp_runner container (see
+# src/train.py) -- the latest versions pip resolves for Python 3.8. Keep
+# these in sync with whatever versions produced the committed model.joblib;
+# a mismatch here risks a silent unpickling problem, not just a load error.
+joblib==1.4.2
+numpy==1.24.4
+pandas==2.0.3
+scikit-learn==1.3.2
+
+# CNN baselines (forwconv/resconv/tractor_cnn) real-time inference --
+# see src/inference.py's _predict_cnn. 2.2.2 is the last torch series that
+# still ships Python 3.8 wheels (this container's python:3.8-slim base).
+torch==2.2.2

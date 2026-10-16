@@ -1,0 +1,6 @@
+# artifacts/ is tracked (trained models + plots + metrics ship with the repo).
+# comparison/ is leftover output from compare_models.py/window_sweep.py,
+# which were removed -- nothing produces or reads it anymore.
+artifacts/comparison/
+.venv/
+__pycache__/

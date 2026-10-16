@@ -1,0 +1,32 @@
+{
+  "architecture": "resconv",
+  "display_name": "ResConv",
+  "output_kind": "feature_logits",
+  "window_seconds": 8,
+  "num_feats": 7,
+  "metric_order": [
+    "DRB.RlcSduDelayDl",
+    "DRB.UEThpDl",
+    "DRB.UEThpUl",
+    "DRB.RlcSduTransmittedVolumeDL",
+    "DRB.RlcSduTransmittedVolumeUL",
+    "DRB.AirIfDelayUl",
+    "DRB.RlcDelayUl"
+  ],
+  "classes": [
+    "VOD",
+    "OC",
+    "CG",
+    "IDLE"
+  ],
+  "best_val_accuracy": 0.9707792207792207,
+  "best_val_loss": 0.07941531486712493,
+  "test_accuracy": 0.9863325740318907,
+  "test_accuracy_per_class": {
+    "VOD": 0.9912790697674418,
+    "OC": 1.0,
+    "CG": 0.961038961038961,
+    "IDLE": 0.95
+  },
+  "epochs_trained": 35
+}

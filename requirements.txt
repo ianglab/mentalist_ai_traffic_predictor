@@ -1,0 +1,22 @@
+# Local dev/training dependencies for the mentalist traffic classifier's
+# offline pipeline (src/train.py, src/window_sweep.py, src/evaluate.py).
+#
+# For real-time inference deps (a strict subset, no optuna/matplotlib),
+# see requirements-runtime.txt -- those get pip-installed ad hoc into the
+# shared python_xapp_runner container (see README.md), not baked into any
+# image. This file's own versions are NOT required to match
+# requirements-runtime.txt's pins; training can run on any machine, as
+# long as whoever retrains updates requirements-runtime.txt's pins to
+# whatever actually got pickled into artifacts/model.joblib afterward.
+pandas>=1.5
+numpy>=1.23
+scikit-learn>=1.2
+matplotlib>=3.6
+joblib>=1.2
+optuna>=3.4
+
+# CNN baselines (src/train_cnn.py, src/evaluate_cnn.py) -- also needed at
+# real-time inference now (src/inference.py's _predict_cnn), pinned there
+# in requirements-runtime.txt to the Python 3.8 wheel the runtime container
+# needs; this loose bound is just for the offline training/eval scripts.
+torch>=2.2

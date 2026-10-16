@@ -1,0 +1,32 @@
+{
+  "architecture": "forwconv",
+  "display_name": "ForwConv",
+  "output_kind": "feature_logits",
+  "window_seconds": 8,
+  "num_feats": 7,
+  "metric_order": [
+    "DRB.RlcSduDelayDl",
+    "DRB.UEThpDl",
+    "DRB.UEThpUl",
+    "DRB.RlcSduTransmittedVolumeDL",
+    "DRB.RlcSduTransmittedVolumeUL",
+    "DRB.AirIfDelayUl",
+    "DRB.RlcDelayUl"
+  ],
+  "classes": [
+    "VOD",
+    "OC",
+    "CG",
+    "IDLE"
+  ],
+  "best_val_accuracy": 0.9902597402597403,
+  "best_val_loss": 0.11190968834154018,
+  "test_accuracy": 0.9863325740318907,
+  "test_accuracy_per_class": {
+    "VOD": 0.9912790697674418,
+    "OC": 1.0,
+    "CG": 0.9935064935064936,
+    "IDLE": 0.8666666666666667
+  },
+  "epochs_trained": 32
+}
